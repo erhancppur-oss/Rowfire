@@ -123,7 +123,18 @@ const UI = {
   bindToggles(card, rerender) {
     card.querySelectorAll('.tg[data-k]').forEach(el => el.onclick = () => { const k = el.dataset.k; save[k] = !save[k]; el.classList.toggle('on', save[k]); persist(); Snd.click(); });
     const lb = card.querySelector('#langBtn');
-    if (lb) lb.onclick = () => { LANG = LANG === 'tr' ? 'en' : 'tr'; save.lang = LANG; persist(); applyLang(); Snd.click(); rerender(); };
+    if (lb) lb.onclick = () => { Snd.click(); this.langPicker(rerender); };
+  },
+  langPicker(after) {
+    const opt = (k, label, on) => `<button class="tg ${on ? 'on' : ''}" data-l="${k}">${label}</button>`;
+    let h = `<h2>${T('language')}</h2><div class="toggles langs">` + opt('', AUTO_LANG[LANG] || AUTO_LANG.en, !save.lang);
+    for (const k of LANGS) h += opt(k, STR[k].langName, save.lang === k);
+    h += '</div>';
+    const card = this.modal(h, [], { close: true, onClose: after });
+    card.querySelectorAll('[data-l]').forEach(el => el.onclick = () => {
+      save.lang = el.dataset.l; persist(); LANG = detectLang(); applyLang(); Snd.click();
+      this.closeModal(true); after();
+    });
   },
   settings() {
     const btns = [{ label: T('howto'), cls: 'small', keep: true, fn: () => this.howto(() => this.settings()) }];

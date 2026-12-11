@@ -148,6 +148,10 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 
 #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.8);background:rgba(18,22,44,.94);color:#fff;font-weight:900;font-size:16px;padding:12px 18px;border-radius:16px;opacity:0;pointer-events:none;transition:all .2s;z-index:50;text-align:center;max-width:86%;line-height:1.35}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.langs{grid-template-columns:1fr 1fr}
+.langs .tg{justify-content:center;padding:9px 6px;font-size:15px}
+.langs .tg:first-child{grid-column:span 2}
+.langs .tg.on{background:linear-gradient(#ffd47a,#ff8a3d);color:#fff}
 </style>
 </head>
 <body>
@@ -461,6 +465,384 @@ function applyLang() {
   document.documentElement.lang = LANG;
   $$('[data-t]').forEach(el => { el.innerHTML = T(el.dataset.t); });
 }
+
+/* ===== more languages (missing keys fall back to English) ===== */
+Object.assign(STR, {
+  es: {
+    tagline: 'Construye el muro. Llena la fila. ¡FUEGO!', play: 'JUGAR', levels: 'Niveles', endless: 'Infinito', shop: 'Tienda', daily: 'Regalo diario',
+    level: 'Nivel {0}', wave: 'Oleada {0}/{1}', bossWave: 'JEFE', best: 'Récord infinito: {0}', turnN: 'Turno {0}',
+    settings: 'Ajustes', sound: 'Sonido', music: 'Música', vibration: 'Vibración', language: 'Idioma', langName: 'Español', privacy: 'Opciones de privacidad', howto: 'Cómo jugar',
+    paused: 'Pausa', resume: 'Continuar', restart: 'Reiniciar', menu: 'Menú', next: 'Siguiente', retry: 'Reintentar', ok: '¡Entendido!',
+    win: ['¡El muro resiste!', '¡Victoria!', '¡Defensa perfecta!', '¡Nadie pasa!'], winEndless: 'Partida terminada', lose: '¡El muro cayó!',
+    loseP: 'Los enemigos atravesaron. Mira un video corto para recuperar 2 corazones y volar a los enemigos más cercanos.',
+    reviveBtn: 'Continuar +2 ♥', giveUp: 'Rendirse', doubleBtn: 'Recoger ×2', claimed: '¡Recogido!',
+    noVideo: 'No hay video disponible ahora.<br>Inténtalo de nuevo en un momento.', noCoins: 'No tienes suficientes monedas',
+    stuck: '¡No cabe ningún bloque!<br>Pasa un turno…', waveIn: 'OLEADA {0}', bossIn: '¡LLEGA EL JEFE!', lastWave: 'ÚLTIMA OLEADA',
+    fire: '¡FUEGO!', dbl: '¡DOBLE FUEGO!', tri: '¡TRIPLE FUEGO!', breach: '¡BRECHA!',
+    tut1: 'Arrastra un bloque a la zona del muro', tut2: 'Llena una fila entera: ¡DISPARA por cada columna!', tut3: 'Cada bloque que pones = los enemigos dan 1 paso',
+    tut4: 'Las filas incompletas también sirven de muro', tutRed: 'Marcas rojas: ahí llegan enemigos el próximo turno',
+    howtoP: '<b>1.</b> Arrastra bloques desde abajo a la zona del muro.<br><b>2.</b> Una fila llena DISPARA un láser por cada columna y se gasta.<br><b>3.</b> Las filas incompletas frenan a los enemigos y absorben golpes.<br><b>4.</b> Cada bloque que pones, los enemigos avanzan un paso.<br><b>5.</b> ¡Que no lleguen a tu castillo!',
+    lockedLv: '¡Primero supera el nivel {0}!',
+    b_cannon: 'Cañón', b_cannonD: 'Golpea a todos los enemigos con 2 de daño', b_repair: 'Reparar', b_repairD: 'Repara todos los bloques y convierte la madera en piedra', b_freeze: 'Congelar', b_freezeD: 'Los enemigos se congelan 2 turnos',
+    watchFree: 'Gratis con video', buy3: 'Comprar 3 · {0}', boostUsed: 'Un potenciador por turno',
+    shopBoost: 'Potenciadores', shopUpg: 'Mejoras', shopCoins: 'Monedas', forge: 'Forja', forgeD: 'Más bloques de piedra y hierro', maxed: 'MÁX', freeCoins: 'Monedas gratis', freeCoinsD: 'Mira un video y gana +60 monedas', watch: 'Ver',
+    dailyT: 'Regalo diario', dailyP: '¡Vuelve cada día para regalos más grandes!', claim: 'Recoger', claimX2: 'Recoger ×2', dayN: 'Día {0}', comeBack: '¡Vuelve mañana!',
+    endlessScore: 'Puntos: {0}', newBest: '¡NUEVO RÉCORD!', kills: 'Enemigos: {0}', turns: 'Turnos: {0}',
+    worlds: ['Pradera Verde', 'Bosque Otoñal', 'Dunas Soleadas', 'Picos Helados', 'Pantano Brumoso', 'Cuevas de Cristal', 'Campos de Lava', 'Páramo Embrujado', 'Ruinas del Cielo', 'Fortaleza Sombría'],
+    i_slime: ['Limo', 'Lento y blandito. Un paso por turno.'], i_imp: ['Diablillo', '¡Rápido! Avanza 2 casillas por turno.'],
+    i_golem: ['Gólem de roca', 'Duro (4 PV) y golpea fuerte, pero solo se mueve cada dos turnos.'], i_bat: ['Murciélago', '¡Vuela POR ENCIMA del muro! Solo una fila disparada lo detiene.'],
+    i_bomb: ['Bombardero', 'Explota al chocar y destroza los bloques de alrededor.'], i_knight: ['Caballero', 'Con armadura: 3 PV. ¡Usa filas de piedra y hierro!'],
+    i_blob: ['Gran Limo', 'Se divide en dos limos al ser destruido.'], i_king: ['Rey Jefe', 'Muchísima vida. Si llega a tu castillo, ¡se acabó!'],
+    i_stone: ['Bloques de piedra', 'Muros más fuertes (4 PV) y láser más potente (2 de daño).'], i_iron: ['Bloques de hierro', 'Los muros más duros (7 PV) y el láser más potente (3 de daño).'],
+    hp: 'PV', dmg: 'Láser',
+  },
+  pt: {
+    tagline: 'Construa o muro. Complete a linha. FOGO!', play: 'JOGAR', levels: 'Fases', endless: 'Infinito', shop: 'Loja', daily: 'Presente diário',
+    level: 'Fase {0}', wave: 'Onda {0}/{1}', bossWave: 'CHEFÃO', best: 'Recorde infinito: {0}', turnN: 'Turno {0}',
+    settings: 'Configurações', sound: 'Som', music: 'Música', vibration: 'Vibração', language: 'Idioma', langName: 'Português', privacy: 'Opções de privacidade', howto: 'Como jogar',
+    paused: 'Pausado', resume: 'Continuar', restart: 'Reiniciar', menu: 'Menu', next: 'Próxima', retry: 'Tentar de novo', ok: 'Entendi!',
+    win: ['O muro aguentou!', 'Vitória!', 'Defesa perfeita!', 'Ninguém passa!'], winEndless: 'Fim de jogo', lose: 'O muro caiu!',
+    loseP: 'Os inimigos invadiram. Assista a um vídeo curto para recuperar 2 corações e explodir os inimigos mais próximos.',
+    reviveBtn: 'Continuar +2 ♥', giveUp: 'Desistir', doubleBtn: 'Pegar ×2', claimed: 'Pego!',
+    noVideo: 'Nenhum vídeo disponível agora.<br>Tente de novo em instantes.', noCoins: 'Moedas insuficientes',
+    stuck: 'Nenhum bloco cabe!<br>Um turno passa…', waveIn: 'ONDA {0}', bossIn: 'CHEFÃO CHEGANDO!', lastWave: 'ÚLTIMA ONDA',
+    fire: 'FOGO!', dbl: 'FOGO DUPLO!', tri: 'FOGO TRIPLO!', breach: 'INVASÃO!',
+    tut1: 'Arraste um bloco para a área do muro', tut2: 'Complete uma linha inteira: ela ATIRA em todas as colunas!', tut3: 'Cada bloco colocado = inimigos andam 1 passo',
+    tut4: 'Linhas incompletas também servem de muro', tutRed: 'Marcas vermelhas: inimigos chegam ali no próximo turno',
+    howtoP: '<b>1.</b> Arraste blocos de baixo para a área do muro.<br><b>2.</b> Uma linha completa ATIRA um laser em cada coluna e é gasta.<br><b>3.</b> Linhas incompletas bloqueiam inimigos e absorvem golpes.<br><b>4.</b> A cada bloco colocado, os inimigos dão um passo.<br><b>5.</b> Não deixe que cheguem ao seu castelo!',
+    lockedLv: 'Vença a fase {0} primeiro!',
+    b_cannon: 'Canhão', b_cannonD: 'Causa 2 de dano em todos os inimigos', b_repair: 'Reparo', b_repairD: 'Repara todos os blocos e transforma madeira em pedra', b_freeze: 'Congelar', b_freezeD: 'Inimigos congelam por 2 turnos',
+    watchFree: 'Grátis com vídeo', buy3: 'Comprar 3 · {0}', boostUsed: 'Um reforço por turno',
+    shopBoost: 'Reforços', shopUpg: 'Melhorias', shopCoins: 'Moedas', forge: 'Forja', forgeD: 'Mais blocos de pedra e ferro', maxed: 'MÁX', freeCoins: 'Moedas grátis', freeCoinsD: 'Assista a um vídeo e ganhe +60 moedas', watch: 'Assistir',
+    dailyT: 'Presente diário', dailyP: 'Volte todo dia para presentes maiores!', claim: 'Pegar', claimX2: 'Pegar ×2', dayN: 'Dia {0}', comeBack: 'Volte amanhã!',
+    endlessScore: 'Pontos: {0}', newBest: 'NOVO RECORDE!', kills: 'Inimigos: {0}', turns: 'Turnos: {0}',
+    worlds: ['Prado Verde', 'Floresta de Outono', 'Dunas Ensolaradas', 'Picos Gelados', 'Pântano Nebuloso', 'Cavernas de Cristal', 'Campos de Lava', 'Charneca Assombrada', 'Ruínas do Céu', 'Fortaleza Sombria'],
+    i_slime: ['Gosma', 'Lenta e molenga. Um passo por turno.'], i_imp: ['Diabinho', 'Rápido! Anda 2 casas por turno.'],
+    i_golem: ['Golem de pedra', 'Resistente (4 PV) e bate forte, mas só anda a cada dois turnos.'], i_bat: ['Morcego', 'Voa POR CIMA do muro! Só uma linha disparada o detém.'],
+    i_bomb: ['Bombardeiro', 'Explode ao bater e destrói os blocos ao redor.'], i_knight: ['Cavaleiro', 'Blindado: 3 PV. Use linhas de pedra e ferro!'],
+    i_blob: ['Gosma Gigante', 'Divide-se em duas gosmas quando destruída.'], i_king: ['Rei Chefão', 'Vida enorme. Se chegar ao castelo, acabou!'],
+    i_stone: ['Blocos de pedra', 'Muros mais fortes (4 PV) e laser mais forte (2 de dano).'], i_iron: ['Blocos de ferro', 'Os muros mais duros (7 PV) e o laser mais forte (3 de dano).'],
+    hp: 'PV', dmg: 'Laser',
+  },
+  fr: {
+    tagline: 'Bâtis le mur. Remplis la ligne. FEU !', play: 'JOUER', levels: 'Niveaux', endless: 'Infini', shop: 'Boutique', daily: 'Cadeau du jour',
+    level: 'Niveau {0}', wave: 'Vague {0}/{1}', bossWave: 'BOSS', best: 'Record infini : {0}', turnN: 'Tour {0}',
+    settings: 'Paramètres', sound: 'Son', music: 'Musique', vibration: 'Vibration', language: 'Langue', langName: 'Français', privacy: 'Options de confidentialité', howto: 'Comment jouer',
+    paused: 'Pause', resume: 'Reprendre', restart: 'Recommencer', menu: 'Menu', next: 'Suivant', retry: 'Réessayer', ok: 'Compris !',
+    win: ['Le mur tient !', 'Victoire !', 'Défense parfaite !', 'Personne ne passe !'], winEndless: 'Partie terminée', lose: 'Le mur est tombé !',
+    loseP: 'Les ennemis sont passés. Regarde une courte vidéo pour récupérer 2 cœurs et pulvériser les ennemis les plus proches.',
+    reviveBtn: 'Continuer +2 ♥', giveUp: 'Abandonner', doubleBtn: 'Récupérer ×2', claimed: 'Récupéré !',
+    noVideo: 'Aucune vidéo disponible.<br>Réessaie dans un instant.', noCoins: 'Pas assez de pièces',
+    stuck: 'Aucun bloc ne rentre !<br>Un tour passe…', waveIn: 'VAGUE {0}', bossIn: 'LE BOSS ARRIVE !', lastWave: 'DERNIÈRE VAGUE',
+    fire: 'FEU !', dbl: 'DOUBLE FEU !', tri: 'TRIPLE FEU !', breach: 'BRÈCHE !',
+    tut1: 'Glisse un bloc dans la zone du mur', tut2: 'Remplis une ligne entière : elle TIRE dans chaque colonne !', tut3: 'Chaque bloc posé = les ennemis avancent d\'1 pas',
+    tut4: 'Les lignes incomplètes servent aussi de mur', tutRed: 'Marques rouges : des ennemis arrivent là au prochain tour',
+    howtoP: '<b>1.</b> Glisse les blocs du bas vers la zone du mur.<br><b>2.</b> Une ligne pleine TIRE un laser dans chaque colonne puis disparaît.<br><b>3.</b> Les lignes incomplètes bloquent les ennemis et encaissent les coups.<br><b>4.</b> À chaque bloc posé, les ennemis avancent d\'un pas.<br><b>5.</b> Ne les laisse pas atteindre ton château !',
+    lockedLv: 'Termine d\'abord le niveau {0} !',
+    b_cannon: 'Canon', b_cannonD: 'Inflige 2 dégâts à tous les ennemis', b_repair: 'Réparer', b_repairD: 'Répare tous les blocs et change le bois en pierre', b_freeze: 'Geler', b_freezeD: 'Les ennemis gèlent pendant 2 tours',
+    watchFree: 'Gratuit avec vidéo', buy3: 'Acheter 3 · {0}', boostUsed: 'Un bonus par tour',
+    shopBoost: 'Bonus', shopUpg: 'Améliorations', shopCoins: 'Pièces', forge: 'Forge', forgeD: 'Plus de blocs de pierre et de fer', maxed: 'MAX', freeCoins: 'Pièces gratuites', freeCoinsD: 'Regarde une vidéo pour +60 pièces', watch: 'Regarder',
+    dailyT: 'Cadeau du jour', dailyP: 'Reviens chaque jour pour de plus gros cadeaux !', claim: 'Récupérer', claimX2: 'Récupérer ×2', dayN: 'Jour {0}', comeBack: 'Reviens demain !',
+    endlessScore: 'Score : {0}', newBest: 'NOUVEAU RECORD !', kills: 'Ennemis : {0}', turns: 'Tours : {0}',
+    worlds: ['Prairie Verte', 'Bois d\'Automne', 'Dunes Ensoleillées', 'Pics Gelés', 'Marais Brumeux', 'Grottes de Cristal', 'Champs de Lave', 'Lande Hantée', 'Ruines Célestes', 'Donjon des Ombres'],
+    i_slime: ['Gelée', 'Lente et molle. Un pas par tour.'], i_imp: ['Diablotin', 'Rapide ! Avance de 2 cases par tour.'],
+    i_golem: ['Golem de roche', 'Solide (4 PV) et frappe fort, mais ne bouge qu\'un tour sur deux.'], i_bat: ['Chauve-souris', 'Vole AU-DESSUS du mur ! Seule une ligne qui tire l\'arrête.'],
+    i_bomb: ['Bombardier', 'Explose au contact et détruit les blocs autour.'], i_knight: ['Chevalier', 'En armure : 3 PV. Utilise des lignes de pierre et de fer !'],
+    i_blob: ['Grosse Gelée', 'Se divise en deux gelées quand elle est détruite.'], i_king: ['Roi Boss', 'Énormément de PV. S\'il atteint ton château, c\'est fini !'],
+    i_stone: ['Blocs de pierre', 'Murs plus solides (4 PV) et laser plus fort (2 dégâts).'], i_iron: ['Blocs de fer', 'Les murs les plus solides (7 PV) et le laser le plus fort (3 dégâts).'],
+    hp: 'PV', dmg: 'Laser',
+  },
+  de: {
+    tagline: 'Bau die Mauer. Füll die Reihe. FEUER!', play: 'SPIELEN', levels: 'Level', endless: 'Endlos', shop: 'Shop', daily: 'Tagesgeschenk',
+    level: 'Level {0}', wave: 'Welle {0}/{1}', bossWave: 'BOSS', best: 'Endlos-Rekord: {0}', turnN: 'Zug {0}',
+    settings: 'Einstellungen', sound: 'Sound', music: 'Musik', vibration: 'Vibration', language: 'Sprache', langName: 'Deutsch', privacy: 'Datenschutzoptionen', howto: 'Spielanleitung',
+    paused: 'Pause', resume: 'Weiter', restart: 'Neustart', menu: 'Menü', next: 'Weiter', retry: 'Nochmal', ok: 'Verstanden!',
+    win: ['Die Mauer hält!', 'Sieg!', 'Perfekte Abwehr!', 'Keiner kommt durch!'], winEndless: 'Runde vorbei', lose: 'Die Mauer ist gefallen!',
+    loseP: 'Feinde sind durchgebrochen. Sieh dir ein kurzes Video an, um 2 Herzen zurückzubekommen und die nächsten Feinde wegzusprengen.',
+    reviveBtn: 'Weiter +2 ♥', giveUp: 'Aufgeben', doubleBtn: '×2 holen', claimed: 'Erhalten!',
+    noVideo: 'Gerade kein Video verfügbar.<br>Bitte gleich nochmal versuchen.', noCoins: 'Nicht genug Münzen',
+    stuck: 'Kein Block passt!<br>Ein Zug vergeht…', waveIn: 'WELLE {0}', bossIn: 'DER BOSS KOMMT!', lastWave: 'LETZTE WELLE',
+    fire: 'FEUER!', dbl: 'DOPPELFEUER!', tri: 'DREIFACHFEUER!', breach: 'DURCHBRUCH!',
+    tut1: 'Zieh einen Block in die Mauerzone', tut2: 'Füll eine ganze Reihe: Sie FEUERT in jede Spalte!', tut3: 'Jeder gesetzte Block = Feinde gehen 1 Schritt',
+    tut4: 'Unfertige Reihen dienen auch als Mauer', tutRed: 'Rote Markierung: Dort kommen nächsten Zug Feinde',
+    howtoP: '<b>1.</b> Zieh Blöcke von unten in die Mauerzone.<br><b>2.</b> Eine volle Reihe FEUERT einen Laser in jede Spalte und wird verbraucht.<br><b>3.</b> Unfertige Reihen halten Feinde auf und schlucken Treffer.<br><b>4.</b> Mit jedem Block gehen die Feinde einen Schritt.<br><b>5.</b> Lass sie nicht zu deiner Burg!',
+    lockedLv: 'Schaff zuerst Level {0}!',
+    b_cannon: 'Kanone', b_cannonD: 'Trifft jeden Feind mit 2 Schaden', b_repair: 'Reparatur', b_repairD: 'Repariert alle Blöcke und macht Holz zu Stein', b_freeze: 'Frost', b_freezeD: 'Feinde frieren 2 Züge lang ein',
+    watchFree: 'Gratis mit Video', buy3: '3 kaufen · {0}', boostUsed: 'Ein Booster pro Zug',
+    shopBoost: 'Booster', shopUpg: 'Upgrades', shopCoins: 'Münzen', forge: 'Schmiede', forgeD: 'Mehr Stein- und Eisenblöcke', maxed: 'MAX', freeCoins: 'Gratis-Münzen', freeCoinsD: 'Video ansehen für +60 Münzen', watch: 'Ansehen',
+    dailyT: 'Tagesgeschenk', dailyP: 'Komm jeden Tag wieder für größere Geschenke!', claim: 'Holen', claimX2: '×2 holen', dayN: 'Tag {0}', comeBack: 'Komm morgen wieder!',
+    endlessScore: 'Punkte: {0}', newBest: 'NEUER REKORD!', kills: 'Feinde: {0}', turns: 'Züge: {0}',
+    worlds: ['Grüne Wiese', 'Herbstwald', 'Sonnige Dünen', 'Frostgipfel', 'Nebelsumpf', 'Kristallhöhlen', 'Lavafelder', 'Spukmoor', 'Himmelsruinen', 'Schattenburg'],
+    i_slime: ['Schleim', 'Langsam und matschig. Ein Schritt pro Zug.'], i_imp: ['Kobold', 'Schnell! Läuft 2 Felder pro Zug.'],
+    i_golem: ['Steingolem', 'Zäh (4 LP) und schlägt hart, bewegt sich aber nur jeden zweiten Zug.'], i_bat: ['Fledermaus', 'Fliegt ÜBER deine Mauer! Nur eine feuernde Reihe stoppt sie.'],
+    i_bomb: ['Bomber', 'Explodiert beim Aufprall und zerstört die Blöcke ringsum.'], i_knight: ['Ritter', 'Gepanzert: 3 LP. Nutze Stein- und Eisenreihen!'],
+    i_blob: ['Riesenschleim', 'Teilt sich beim Zerstören in zwei Schleime.'], i_king: ['Boss-König', 'Riesige LP. Erreicht er deine Burg, ist es vorbei!'],
+    i_stone: ['Steinblöcke', 'Stärkere Mauern (4 LP) und stärkerer Laser (2 Schaden).'], i_iron: ['Eisenblöcke', 'Die härtesten Mauern (7 LP) und der stärkste Laser (3 Schaden).'],
+    hp: 'LP', dmg: 'Laser',
+  },
+  it: {
+    tagline: 'Costruisci il muro. Riempi la riga. FUOCO!', play: 'GIOCA', levels: 'Livelli', endless: 'Infinito', shop: 'Negozio', daily: 'Regalo del giorno',
+    level: 'Livello {0}', wave: 'Ondata {0}/{1}', bossWave: 'BOSS', best: 'Record infinito: {0}', turnN: 'Turno {0}',
+    settings: 'Impostazioni', sound: 'Suoni', music: 'Musica', vibration: 'Vibrazione', language: 'Lingua', langName: 'Italiano', privacy: 'Opzioni privacy', howto: 'Come si gioca',
+    paused: 'Pausa', resume: 'Riprendi', restart: 'Ricomincia', menu: 'Menu', next: 'Avanti', retry: 'Riprova', ok: 'Capito!',
+    win: ['Il muro regge!', 'Vittoria!', 'Difesa perfetta!', 'Non passa nessuno!'], winEndless: 'Partita finita', lose: 'Il muro è crollato!',
+    loseP: 'I nemici hanno sfondato. Guarda un breve video per riavere 2 cuori e far saltare i nemici più vicini.',
+    reviveBtn: 'Continua +2 ♥', giveUp: 'Arrenditi', doubleBtn: 'Prendi ×2', claimed: 'Preso!',
+    noVideo: 'Nessun video disponibile ora.<br>Riprova tra poco.', noCoins: 'Monete insufficienti',
+    stuck: 'Nessun blocco ci sta!<br>Passa un turno…', waveIn: 'ONDATA {0}', bossIn: 'ARRIVA IL BOSS!', lastWave: 'ULTIMA ONDATA',
+    fire: 'FUOCO!', dbl: 'DOPPIO FUOCO!', tri: 'TRIPLO FUOCO!', breach: 'BRECCIA!',
+    tut1: 'Trascina un blocco nella zona del muro', tut2: 'Riempi una riga intera: SPARA in ogni colonna!', tut3: 'Ogni blocco piazzato = i nemici fanno 1 passo',
+    tut4: 'Anche le righe incomplete fanno da muro', tutRed: 'Segni rossi: lì arrivano nemici al prossimo turno',
+    howtoP: '<b>1.</b> Trascina i blocchi dal basso nella zona del muro.<br><b>2.</b> Una riga piena SPARA un laser in ogni colonna e si consuma.<br><b>3.</b> Le righe incomplete bloccano i nemici e assorbono i colpi.<br><b>4.</b> A ogni blocco piazzato, i nemici avanzano di un passo.<br><b>5.</b> Non lasciarli arrivare al tuo castello!',
+    lockedLv: 'Prima supera il livello {0}!',
+    b_cannon: 'Cannone', b_cannonD: 'Infligge 2 danni a tutti i nemici', b_repair: 'Ripara', b_repairD: 'Ripara tutti i blocchi e trasforma il legno in pietra', b_freeze: 'Gelo', b_freezeD: 'I nemici si congelano per 2 turni',
+    watchFree: 'Gratis con video', buy3: 'Compra 3 · {0}', boostUsed: 'Un potenziamento per turno',
+    shopBoost: 'Potenziamenti', shopUpg: 'Miglioramenti', shopCoins: 'Monete', forge: 'Fucina', forgeD: 'Più blocchi di pietra e ferro', maxed: 'MAX', freeCoins: 'Monete gratis', freeCoinsD: 'Guarda un video per +60 monete', watch: 'Guarda',
+    dailyT: 'Regalo del giorno', dailyP: 'Torna ogni giorno per regali più grandi!', claim: 'Prendi', claimX2: 'Prendi ×2', dayN: 'Giorno {0}', comeBack: 'Torna domani!',
+    endlessScore: 'Punti: {0}', newBest: 'NUOVO RECORD!', kills: 'Nemici: {0}', turns: 'Turni: {0}',
+    worlds: ['Prato Verde', 'Bosco d\'Autunno', 'Dune Assolate', 'Vette Gelate', 'Palude Nebbiosa', 'Grotte di Cristallo', 'Campi di Lava', 'Brughiera Stregata', 'Rovine del Cielo', 'Rocca delle Ombre'],
+    i_slime: ['Melma', 'Lenta e molle. Un passo per turno.'], i_imp: ['Diavoletto', 'Veloce! Avanza di 2 caselle per turno.'],
+    i_golem: ['Golem di roccia', 'Resistente (4 PV) e picchia forte, ma si muove solo un turno sì e uno no.'], i_bat: ['Pipistrello', 'Vola SOPRA il muro! Solo una riga che spara lo ferma.'],
+    i_bomb: ['Bombarolo', 'Esplode all\'impatto e distrugge i blocchi intorno.'], i_knight: ['Cavaliere', 'Corazzato: 3 PV. Usa righe di pietra e ferro!'],
+    i_blob: ['Melma Gigante', 'Quando viene distrutta si divide in due melme.'], i_king: ['Re Boss', 'Vita enorme. Se raggiunge il castello, è finita!'],
+    i_stone: ['Blocchi di pietra', 'Muri più forti (4 PV) e laser più potente (2 danni).'], i_iron: ['Blocchi di ferro', 'I muri più duri (7 PV) e il laser più potente (3 danni).'],
+    hp: 'PV', dmg: 'Laser',
+  },
+  ru: {
+    tagline: 'Строй стену. Заполни ряд. ОГОНЬ!', play: 'ИГРАТЬ', levels: 'Уровни', endless: 'Бесконечно', shop: 'Магазин', daily: 'Подарок дня',
+    level: 'Уровень {0}', wave: 'Волна {0}/{1}', bossWave: 'БОСС', best: 'Рекорд: {0}', turnN: 'Ход {0}',
+    settings: 'Настройки', sound: 'Звук', music: 'Музыка', vibration: 'Вибрация', language: 'Язык', langName: 'Русский', privacy: 'Конфиденциальность', howto: 'Как играть',
+    paused: 'Пауза', resume: 'Продолжить', restart: 'Заново', menu: 'Меню', next: 'Дальше', retry: 'Ещё раз', ok: 'Понятно!',
+    win: ['Стена стоит!', 'Победа!', 'Идеальная оборона!', 'Никто не прошёл!'], winEndless: 'Забег окончен', lose: 'Стена пала!',
+    loseP: 'Враги прорвались. Посмотри короткое видео, чтобы вернуть 2 сердца и взорвать ближайших врагов.',
+    reviveBtn: 'Продолжить +2 ♥', giveUp: 'Сдаться', doubleBtn: 'Забрать ×2', claimed: 'Получено!',
+    noVideo: 'Сейчас нет видео.<br>Попробуй чуть позже.', noCoins: 'Не хватает монет',
+    stuck: 'Ни один блок не влезает!<br>Ход пропущен…', waveIn: 'ВОЛНА {0}', bossIn: 'ИДЁТ БОСС!', lastWave: 'ПОСЛЕДНЯЯ ВОЛНА',
+    fire: 'ОГОНЬ!', dbl: 'ДВОЙНОЙ ОГОНЬ!', tri: 'ТРОЙНОЙ ОГОНЬ!', breach: 'ПРОРЫВ!',
+    tut1: 'Перетащи блок в зону стены', tut2: 'Заполни весь ряд: он СТРЕЛЯЕТ вверх по каждому столбцу!', tut3: 'Каждый блок = враги делают 1 шаг',
+    tut4: 'Незаконченные ряды тоже служат стеной', tutRed: 'Красные метки: там появятся враги в следующий ход',
+    howtoP: '<b>1.</b> Перетаскивай блоки снизу в зону стены.<br><b>2.</b> Полный ряд СТРЕЛЯЕТ лазером по каждому столбцу и исчезает.<br><b>3.</b> Незаконченные ряды задерживают врагов и принимают удары.<br><b>4.</b> С каждым блоком враги делают шаг.<br><b>5.</b> Не дай им дойти до замка!',
+    lockedLv: 'Сначала пройди уровень {0}!',
+    b_cannon: 'Пушка', b_cannonD: 'Наносит 2 урона всем врагам', b_repair: 'Ремонт', b_repairD: 'Чинит все блоки и превращает дерево в камень', b_freeze: 'Заморозка', b_freezeD: 'Враги замерзают на 2 хода',
+    watchFree: 'Бесплатно за видео', buy3: 'Купить 3 · {0}', boostUsed: 'Один бонус за ход',
+    shopBoost: 'Бонусы', shopUpg: 'Улучшения', shopCoins: 'Монеты', forge: 'Кузница', forgeD: 'Больше каменных и железных блоков', maxed: 'МАКС', freeCoins: 'Монеты бесплатно', freeCoinsD: 'Посмотри видео: +60 монет', watch: 'Смотреть',
+    dailyT: 'Подарок дня', dailyP: 'Заходи каждый день — подарки растут!', claim: 'Забрать', claimX2: 'Забрать ×2', dayN: 'День {0}', comeBack: 'Приходи завтра!',
+    endlessScore: 'Очки: {0}', newBest: 'НОВЫЙ РЕКОРД!', kills: 'Врагов: {0}', turns: 'Ходов: {0}',
+    worlds: ['Зелёный луг', 'Осенний лес', 'Солнечные дюны', 'Ледяные пики', 'Туманное болото', 'Хрустальные пещеры', 'Лавовые поля', 'Проклятая пустошь', 'Небесные руины', 'Замок теней'],
+    i_slime: ['Слизень', 'Медленный и мягкий. Шаг за ход.'], i_imp: ['Бесёнок', 'Быстрый! 2 клетки за ход.'],
+    i_golem: ['Каменный голем', 'Крепкий (4 HP) и сильно бьёт, но ходит раз в два хода.'], i_bat: ['Летучая мышь', 'Летит НАД стеной! Остановит только выстрел ряда.'],
+    i_bomb: ['Бомбер', 'Взрывается при ударе и крушит блоки вокруг.'], i_knight: ['Рыцарь', 'В броне: 3 HP. Используй каменные и железные ряды!'],
+    i_blob: ['Большой слизень', 'При уничтожении делится на двух слизней.'], i_king: ['Король-босс', 'Очень много HP. Дойдёт до замка — конец игры!'],
+    i_stone: ['Каменные блоки', 'Крепче стены (4 HP) и сильнее лазер (2 урона).'], i_iron: ['Железные блоки', 'Самые крепкие стены (7 HP) и самый сильный лазер (3 урона).'],
+    hp: 'HP', dmg: 'Лазер',
+  },
+  pl: {
+    tagline: 'Zbuduj mur. Wypełnij rząd. OGNIA!', play: 'GRAJ', levels: 'Poziomy', endless: 'Bez końca', shop: 'Sklep', daily: 'Dzienny prezent',
+    level: 'Poziom {0}', wave: 'Fala {0}/{1}', bossWave: 'BOSS', best: 'Rekord: {0}', turnN: 'Tura {0}',
+    settings: 'Ustawienia', sound: 'Dźwięk', music: 'Muzyka', vibration: 'Wibracje', language: 'Język', langName: 'Polski', privacy: 'Opcje prywatności', howto: 'Jak grać',
+    paused: 'Pauza', resume: 'Wznów', restart: 'Od nowa', menu: 'Menu', next: 'Dalej', retry: 'Spróbuj ponownie', ok: 'Jasne!',
+    win: ['Mur stoi!', 'Zwycięstwo!', 'Idealna obrona!', 'Nikt nie przejdzie!'], winEndless: 'Koniec gry', lose: 'Mur padł!',
+    loseP: 'Wrogowie się przebili. Obejrzyj krótki film, odzyskaj 2 serca i wysadź najbliższych wrogów.',
+    reviveBtn: 'Kontynuuj +2 ♥', giveUp: 'Poddaj się', doubleBtn: 'Odbierz ×2', claimed: 'Odebrano!',
+    noVideo: 'Brak dostępnego filmu.<br>Spróbuj za chwilę.', noCoins: 'Za mało monet',
+    stuck: 'Żaden klocek nie pasuje!<br>Mija tura…', waveIn: 'FALA {0}', bossIn: 'NADCHODZI BOSS!', lastWave: 'OSTATNIA FALA',
+    fire: 'OGNIA!', dbl: 'PODWÓJNY OGIEŃ!', tri: 'POTRÓJNY OGIEŃ!', breach: 'WYŁOM!',
+    tut1: 'Przeciągnij klocek do strefy muru', tut2: 'Wypełnij cały rząd: STRZELA w każdą kolumnę!', tut3: 'Każdy klocek = wrogowie robią 1 krok',
+    tut4: 'Niepełne rzędy też są murem', tutRed: 'Czerwone znaczniki: tam pojawią się wrogowie w następnej turze',
+    howtoP: '<b>1.</b> Przeciągaj klocki z dołu do strefy muru.<br><b>2.</b> Pełny rząd STRZELA laserem w każdą kolumnę i znika.<br><b>3.</b> Niepełne rzędy zatrzymują wrogów i przyjmują ciosy.<br><b>4.</b> Z każdym klockiem wrogowie robią krok.<br><b>5.</b> Nie pozwól im dojść do zamku!',
+    lockedLv: 'Najpierw przejdź poziom {0}!',
+    b_cannon: 'Armata', b_cannonD: 'Zadaje 2 obrażenia każdemu wrogowi', b_repair: 'Naprawa', b_repairD: 'Naprawia klocki i zmienia drewno w kamień', b_freeze: 'Zamrożenie', b_freezeD: 'Wrogowie zamarzają na 2 tury',
+    watchFree: 'Za darmo z filmem', buy3: 'Kup 3 · {0}', boostUsed: 'Jedno wzmocnienie na turę',
+    shopBoost: 'Wzmocnienia', shopUpg: 'Ulepszenia', shopCoins: 'Monety', forge: 'Kuźnia', forgeD: 'Więcej klocków z kamienia i żelaza', maxed: 'MAX', freeCoins: 'Darmowe monety', freeCoinsD: 'Obejrzyj film: +60 monet', watch: 'Obejrzyj',
+    dailyT: 'Dzienny prezent', dailyP: 'Wracaj codziennie po większe prezenty!', claim: 'Odbierz', claimX2: 'Odbierz ×2', dayN: 'Dzień {0}', comeBack: 'Wróć jutro!',
+    endlessScore: 'Wynik: {0}', newBest: 'NOWY REKORD!', kills: 'Wrogowie: {0}', turns: 'Tury: {0}',
+    worlds: ['Zielona Łąka', 'Jesienny Las', 'Słoneczne Wydmy', 'Mroźne Szczyty', 'Mgliste Bagno', 'Kryształowe Jaskinie', 'Pola Lawy', 'Nawiedzone Wrzosowisko', 'Niebiańskie Ruiny', 'Twierdza Cieni'],
+    i_slime: ['Glut', 'Wolny i miękki. Jeden krok na turę.'], i_imp: ['Diabełek', 'Szybki! 2 pola na turę.'],
+    i_golem: ['Kamienny golem', 'Twardy (4 PŻ) i mocno bije, ale rusza się co drugą turę.'], i_bat: ['Nietoperz', 'Leci NAD murem! Zatrzyma go tylko strzał rzędu.'],
+    i_bomb: ['Bombowiec', 'Wybucha przy uderzeniu i niszczy klocki wokół.'], i_knight: ['Rycerz', 'Opancerzony: 3 PŻ. Używaj rzędów z kamienia i żelaza!'],
+    i_blob: ['Wielki Glut', 'Po zniszczeniu dzieli się na dwa gluty.'], i_king: ['Król Boss', 'Mnóstwo PŻ. Jeśli dojdzie do zamku, koniec!'],
+    i_stone: ['Klocki z kamienia', 'Mocniejsze mury (4 PŻ) i silniejszy laser (2 obrażenia).'], i_iron: ['Klocki z żelaza', 'Najtwardsze mury (7 PŻ) i najsilniejszy laser (3 obrażenia).'],
+    hp: 'PŻ', dmg: 'Laser',
+  },
+  id: {
+    tagline: 'Bangun tembok. Penuhi baris. TEMBAK!', play: 'MAIN', levels: 'Level', endless: 'Tanpa Akhir', shop: 'Toko', daily: 'Hadiah Harian',
+    level: 'Level {0}', wave: 'Gelombang {0}/{1}', bossWave: 'BOS', best: 'Rekor: {0}', turnN: 'Giliran {0}',
+    settings: 'Pengaturan', sound: 'Suara', music: 'Musik', vibration: 'Getaran', language: 'Bahasa', langName: 'Bahasa Indonesia', privacy: 'Opsi privasi', howto: 'Cara bermain',
+    paused: 'Jeda', resume: 'Lanjut', restart: 'Ulangi', menu: 'Menu', next: 'Berikutnya', retry: 'Coba lagi', ok: 'Mengerti!',
+    win: ['Tembok bertahan!', 'Menang!', 'Pertahanan sempurna!', 'Tak ada yang lolos!'], winEndless: 'Permainan selesai', lose: 'Tembok runtuh!',
+    loseP: 'Musuh berhasil menembus. Tonton video singkat untuk mendapat 2 hati lagi dan meledakkan musuh terdekat.',
+    reviveBtn: 'Lanjut +2 ♥', giveUp: 'Menyerah', doubleBtn: 'Ambil ×2', claimed: 'Diambil!',
+    noVideo: 'Video belum tersedia.<br>Coba lagi sebentar lagi.', noCoins: 'Koin tidak cukup',
+    stuck: 'Tak ada blok yang muat!<br>Satu giliran lewat…', waveIn: 'GELOMBANG {0}', bossIn: 'BOS DATANG!', lastWave: 'GELOMBANG TERAKHIR',
+    fire: 'TEMBAK!', dbl: 'TEMBAKAN GANDA!', tri: 'TEMBAKAN TRIPEL!', breach: 'JEBOL!',
+    tut1: 'Seret blok ke area tembok', tut2: 'Penuhi satu baris: ia MENEMBAK ke setiap kolom!', tut3: 'Setiap blok = musuh maju 1 langkah',
+    tut4: 'Baris yang belum penuh tetap jadi tembok', tutRed: 'Tanda merah: musuh datang di sana giliran berikutnya',
+    howtoP: '<b>1.</b> Seret blok dari bawah ke area tembok.<br><b>2.</b> Baris penuh MENEMBAKKAN laser ke setiap kolom lalu habis.<br><b>3.</b> Baris belum penuh menahan musuh dan menyerap serangan.<br><b>4.</b> Setiap blok ditaruh, musuh maju selangkah.<br><b>5.</b> Jangan biarkan mereka mencapai kastilmu!',
+    lockedLv: 'Selesaikan level {0} dulu!',
+    b_cannon: 'Meriam', b_cannonD: 'Memberi 2 kerusakan ke semua musuh', b_repair: 'Perbaiki', b_repairD: 'Memperbaiki semua blok dan mengubah kayu jadi batu', b_freeze: 'Bekukan', b_freezeD: 'Musuh membeku selama 2 giliran',
+    watchFree: 'Gratis dengan video', buy3: 'Beli 3 · {0}', boostUsed: 'Satu penguat per giliran',
+    shopBoost: 'Penguat', shopUpg: 'Peningkatan', shopCoins: 'Koin', forge: 'Tempa', forgeD: 'Lebih banyak blok batu dan besi', maxed: 'MAKS', freeCoins: 'Koin gratis', freeCoinsD: 'Tonton video untuk +60 koin', watch: 'Tonton',
+    dailyT: 'Hadiah Harian', dailyP: 'Datang setiap hari untuk hadiah lebih besar!', claim: 'Ambil', claimX2: 'Ambil ×2', dayN: 'Hari {0}', comeBack: 'Kembali besok!',
+    endlessScore: 'Skor: {0}', newBest: 'REKOR BARU!', kills: 'Musuh: {0}', turns: 'Giliran: {0}',
+    worlds: ['Padang Hijau', 'Hutan Musim Gugur', 'Bukit Pasir Cerah', 'Puncak Beku', 'Rawa Berkabut', 'Gua Kristal', 'Ladang Lava', 'Padang Angker', 'Reruntuhan Langit', 'Benteng Bayangan'],
+    i_slime: ['Lendir', 'Lambat dan lembek. Satu langkah per giliran.'], i_imp: ['Imp', 'Cepat! Maju 2 kotak per giliran.'],
+    i_golem: ['Golem Batu', 'Kuat (4 HP) dan memukul keras, tapi bergerak tiap dua giliran.'], i_bat: ['Kelelawar', 'Terbang MELEWATI tembok! Hanya tembakan baris yang bisa menghentikannya.'],
+    i_bomb: ['Pengebom', 'Meledak saat menabrak dan menghancurkan blok di sekitarnya.'], i_knight: ['Ksatria', 'Berzirah: 3 HP. Gunakan baris batu dan besi!'],
+    i_blob: ['Lendir Raksasa', 'Terbelah jadi dua lendir saat dihancurkan.'], i_king: ['Raja Bos', 'HP sangat besar. Jika mencapai kastil, tamat!'],
+    i_stone: ['Blok batu', 'Tembok lebih kuat (4 HP) dan laser lebih kuat (2 kerusakan).'], i_iron: ['Blok besi', 'Tembok terkuat (7 HP) dan laser terkuat (3 kerusakan).'],
+    hp: 'HP', dmg: 'Laser',
+  },
+  ja: {
+    tagline: '壁を作れ。列をそろえろ。発射！', play: 'プレイ', levels: 'ステージ', endless: 'エンドレス', shop: 'ショップ', daily: 'デイリーギフト',
+    level: 'ステージ {0}', wave: 'ウェーブ {0}/{1}', bossWave: 'ボス', best: 'エンドレス最高: {0}', turnN: 'ターン {0}',
+    settings: '設定', sound: '効果音', music: '音楽', vibration: '振動', language: '言語', langName: '日本語', privacy: 'プライバシー設定', howto: '遊び方',
+    paused: '一時停止', resume: '再開', restart: 'やり直す', menu: 'メニュー', next: '次へ', retry: 'もう一度', ok: 'OK！',
+    win: ['壁は無事！', '勝利！', 'パーフェクト防衛！', '誰も通さない！'], winEndless: 'ゲーム終了', lose: '壁が崩れた！',
+    loseP: '敵に突破された。短い動画を見てハート2つを回復し、近くの敵を吹き飛ばそう。',
+    reviveBtn: '続ける +2 ♥', giveUp: 'あきらめる', doubleBtn: '2倍でもらう', claimed: '受け取り済み！',
+    noVideo: '今は動画がありません。<br>少し後でもう一度どうぞ。', noCoins: 'コインが足りません',
+    stuck: 'どのブロックも置けない！<br>1ターン経過…', waveIn: 'ウェーブ {0}', bossIn: 'ボス出現！', lastWave: '最終ウェーブ',
+    fire: '発射！', dbl: 'ダブル発射！', tri: 'トリプル発射！', breach: '突破された！',
+    tut1: 'ブロックを壁エリアにドラッグ', tut2: '横一列をうめると全列にビーム発射！', tut3: 'ブロックを置くたびに敵が1歩進む',
+    tut4: '未完成の列も壁として守ってくれる', tutRed: '赤い印：次のターンにそこから敵が来る',
+    howtoP: '<b>1.</b> 下のブロックを壁エリアにドラッグ。<br><b>2.</b> そろった列は各列にレーザーを発射して消える。<br><b>3.</b> 未完成の列は敵を止めて攻撃を受け止める。<br><b>4.</b> ブロックを置くたびに敵は1歩進む。<br><b>5.</b> 城にたどり着かせるな！',
+    lockedLv: '先にステージ {0} をクリアしよう！',
+    b_cannon: '大砲', b_cannonD: '全ての敵に2ダメージ', b_repair: '修理', b_repairD: '全ブロックを修理し、木を石に変える', b_freeze: '凍結', b_freezeD: '敵が2ターン凍りつく',
+    watchFree: '動画で無料', buy3: '3個購入・{0}', boostUsed: 'ブースターは1ターン1回',
+    shopBoost: 'ブースター', shopUpg: 'アップグレード', shopCoins: 'コイン', forge: '鍛冶場', forgeD: '石と鉄のブロックが増える', maxed: '最大', freeCoins: '無料コイン', freeCoinsD: '動画を見て+60コイン', watch: '見る',
+    dailyT: 'デイリーギフト', dailyP: '毎日来ればギフトが大きくなる！', claim: '受け取る', claimX2: '2倍で受け取る', dayN: '{0}日目', comeBack: 'また明日！',
+    endlessScore: 'スコア: {0}', newBest: '新記録！', kills: '撃破: {0}', turns: 'ターン: {0}',
+    worlds: ['緑の草原', '秋の森', '晴れの砂丘', '氷の山頂', '霧の沼', '水晶の洞窟', '溶岩地帯', '呪われた荒野', '天空の遺跡', '影の城'],
+    i_slime: ['スライム', 'のろのろぷにぷに。1ターンに1歩。'], i_imp: ['インプ', '速い！1ターンに2マス進む。'],
+    i_golem: ['ロックゴーレム', 'タフ（HP4）で攻撃も強いが、2ターンに1回しか動かない。'], i_bat: ['コウモリ', '壁の上を飛び越える！止められるのは発射した列だけ。'],
+    i_bomb: ['ボマー', 'ぶつかると爆発して周りのブロックを壊す。'], i_knight: ['ナイト', '鎧つき：HP3。石と鉄の列で対抗しよう！'],
+    i_blob: ['ビッグスライム', '倒すと2匹のスライムに分裂する。'], i_king: ['ボスキング', 'HPがとても多い。城に着かれたら終わり！'],
+    i_stone: ['石ブロック', '丈夫な壁（HP4）と強いレーザー（2ダメージ）。'], i_iron: ['鉄ブロック', '最強の壁（HP7）と最強のレーザー（3ダメージ）。'],
+    hp: 'HP', dmg: 'レーザー',
+  },
+  ko: {
+    tagline: '벽을 쌓고, 줄을 채우고, 발사!', play: '플레이', levels: '레벨', endless: '무한 모드', shop: '상점', daily: '일일 선물',
+    level: '레벨 {0}', wave: '웨이브 {0}/{1}', bossWave: '보스', best: '무한 모드 최고: {0}', turnN: '턴 {0}',
+    settings: '설정', sound: '효과음', music: '음악', vibration: '진동', language: '언어', langName: '한국어', privacy: '개인정보 옵션', howto: '플레이 방법',
+    paused: '일시정지', resume: '계속', restart: '다시 시작', menu: '메뉴', next: '다음', retry: '다시 하기', ok: '알겠어요!',
+    win: ['벽이 버텼다!', '승리!', '완벽한 방어!', '아무도 못 지나간다!'], winEndless: '게임 종료', lose: '벽이 무너졌다!',
+    loseP: '적이 뚫고 들어왔어요. 짧은 영상을 보고 하트 2개를 되찾고 가까운 적을 날려버리세요.',
+    reviveBtn: '계속 +2 ♥', giveUp: '포기', doubleBtn: '2배 받기', claimed: '받음!',
+    noVideo: '지금은 영상이 없어요.<br>잠시 후 다시 시도하세요.', noCoins: '코인이 부족해요',
+    stuck: '놓을 수 있는 블록이 없어요!<br>한 턴이 지나갑니다…', waveIn: '웨이브 {0}', bossIn: '보스 등장!', lastWave: '마지막 웨이브',
+    fire: '발사!', dbl: '더블 발사!', tri: '트리플 발사!', breach: '돌파당했다!',
+    tut1: '블록을 벽 구역으로 끌어다 놓으세요', tut2: '한 줄을 가득 채우면 모든 열로 발사!', tut3: '블록을 놓을 때마다 적이 1칸 전진',
+    tut4: '덜 채운 줄도 벽이 되어 막아줘요', tutRed: '빨간 표시: 다음 턴에 적이 나타나는 곳',
+    howtoP: '<b>1.</b> 아래 블록을 벽 구역으로 끌어다 놓으세요.<br><b>2.</b> 가득 찬 줄은 모든 열로 레이저를 쏘고 사라져요.<br><b>3.</b> 덜 찬 줄은 적을 막고 공격을 받아내요.<br><b>4.</b> 블록을 놓을 때마다 적이 한 칸 전진해요.<br><b>5.</b> 적이 성에 닿지 못하게 하세요!',
+    lockedLv: '먼저 레벨 {0}을 깨세요!',
+    b_cannon: '대포', b_cannonD: '모든 적에게 2 피해', b_repair: '수리', b_repairD: '모든 블록을 수리하고 나무를 돌로 바꿔요', b_freeze: '빙결', b_freezeD: '적이 2턴 동안 얼어요',
+    watchFree: '영상 보고 무료', buy3: '3개 구매 · {0}', boostUsed: '부스터는 턴당 하나',
+    shopBoost: '부스터', shopUpg: '업그레이드', shopCoins: '코인', forge: '대장간', forgeD: '돌과 철 블록이 더 자주 나와요', maxed: '최대', freeCoins: '무료 코인', freeCoinsD: '영상 보고 +60 코인', watch: '보기',
+    dailyT: '일일 선물', dailyP: '매일 오면 선물이 커져요!', claim: '받기', claimX2: '2배 받기', dayN: '{0}일차', comeBack: '내일 또 오세요!',
+    endlessScore: '점수: {0}', newBest: '신기록!', kills: '처치: {0}', turns: '턴: {0}',
+    worlds: ['푸른 초원', '가을 숲', '햇살 사구', '얼음 봉우리', '안개 늪', '수정 동굴', '용암 들판', '유령 황야', '하늘 유적', '그림자 성채'],
+    i_slime: ['슬라임', '느리고 말랑해요. 턴마다 한 칸.'], i_imp: ['임프', '빨라요! 턴마다 2칸 이동.'],
+    i_golem: ['바위 골렘', '튼튼하고(HP 4) 세게 치지만 두 턴에 한 번만 움직여요.'], i_bat: ['박쥐', '벽 위로 날아가요! 발사한 줄만 막을 수 있어요.'],
+    i_bomb: ['폭탄병', '부딪히면 터져서 주변 블록을 부숴요.'], i_knight: ['기사', '갑옷: HP 3. 돌과 철 줄을 쓰세요!'],
+    i_blob: ['왕슬라임', '쓰러지면 슬라임 두 마리로 나뉘어요.'], i_king: ['보스 킹', 'HP가 엄청나요. 성에 닿으면 끝!'],
+    i_stone: ['돌 블록', '더 튼튼한 벽(HP 4)과 더 강한 레이저(피해 2).'], i_iron: ['철 블록', '가장 튼튼한 벽(HP 7)과 가장 강한 레이저(피해 3).'],
+    hp: 'HP', dmg: '레이저',
+  },
+  zh: {
+    tagline: '筑墙，填满一行，开火！', play: '开始', levels: '关卡', endless: '无尽模式', shop: '商店', daily: '每日礼物',
+    level: '第 {0} 关', wave: '第 {0}/{1} 波', bossWave: '首领', best: '无尽最高：{0}', turnN: '第 {0} 回合',
+    settings: '设置', sound: '音效', music: '音乐', vibration: '振动', language: '语言', langName: '中文', privacy: '隐私选项', howto: '玩法说明',
+    paused: '暂停', resume: '继续', restart: '重新开始', menu: '菜单', next: '下一关', retry: '再试一次', ok: '知道了！',
+    win: ['城墙守住了！', '胜利！', '完美防守！', '一个都别想过！'], winEndless: '本局结束', lose: '城墙倒了！',
+    loseP: '敌人突破了防线。看一段短视频，恢复 2 颗心并炸飞最近的敌人。',
+    reviveBtn: '继续 +2 ♥', giveUp: '放弃', doubleBtn: '双倍领取', claimed: '已领取！',
+    noVideo: '暂时没有视频。<br>请稍后再试。', noCoins: '金币不足',
+    stuck: '没有方块放得下！<br>跳过一回合…', waveIn: '第 {0} 波', bossIn: '首领来袭！', lastWave: '最后一波',
+    fire: '开火！', dbl: '双重开火！', tri: '三重开火！', breach: '被突破！',
+    tut1: '把方块拖到城墙区域', tut2: '填满整行：向每一列开火！', tut3: '每放一个方块，敌人前进一步',
+    tut4: '未填满的行也能当墙', tutRed: '红色标记：下回合敌人从这里出现',
+    howtoP: '<b>1.</b> 把下方的方块拖进城墙区域。<br><b>2.</b> 填满的一行会向每一列发射激光，然后消失。<br><b>3.</b> 未填满的行会挡住敌人、承受攻击。<br><b>4.</b> 每放一个方块，敌人就前进一步。<br><b>5.</b> 别让他们到达你的城堡！',
+    lockedLv: '先通过第 {0} 关！',
+    b_cannon: '大炮', b_cannonD: '对所有敌人造成 2 点伤害', b_repair: '修理', b_repairD: '修好所有方块，并把木头变成石头', b_freeze: '冰冻', b_freezeD: '敌人冻结 2 回合',
+    watchFree: '看视频免费', buy3: '购买 3 个 · {0}', boostUsed: '每回合只能用一个道具',
+    shopBoost: '道具', shopUpg: '升级', shopCoins: '金币', forge: '铁匠铺', forgeD: '更多石块和铁块', maxed: '已满', freeCoins: '免费金币', freeCoinsD: '看视频得 +60 金币', watch: '观看',
+    dailyT: '每日礼物', dailyP: '每天回来，礼物越来越大！', claim: '领取', claimX2: '双倍领取', dayN: '第 {0} 天', comeBack: '明天再来！',
+    endlessScore: '得分：{0}', newBest: '新纪录！', kills: '击败：{0}', turns: '回合：{0}',
+    worlds: ['绿色草原', '秋日森林', '阳光沙丘', '冰封山峰', '迷雾沼泽', '水晶洞窟', '熔岩之地', '闹鬼荒原', '天空遗迹', '暗影城堡'],
+    i_slime: ['史莱姆', '又慢又软，每回合走一步。'], i_imp: ['小恶魔', '很快！每回合走 2 格。'],
+    i_golem: ['岩石魔像', '很耐打（4 血）且攻击强，但每两回合才动一次。'], i_bat: ['蝙蝠', '会飞过城墙！只有开火的行能拦住它。'],
+    i_bomb: ['炸弹兵', '撞到就爆炸，摧毁周围的方块。'], i_knight: ['骑士', '有盔甲：3 血。用石块和铁块的行对付它！'],
+    i_blob: ['大史莱姆', '被消灭时分裂成两只史莱姆。'], i_king: ['首领国王', '血量超多。到达城堡就输了！'],
+    i_stone: ['石块', '更坚固的墙（4 血）和更强的激光（2 伤害）。'], i_iron: ['铁块', '最坚固的墙（7 血）和最强的激光（3 伤害）。'],
+    hp: '血量', dmg: '激光',
+  },
+  hi: {
+    tagline: 'दीवार बनाओ। लाइन भरो। फ़ायर!', play: 'खेलें', levels: 'लेवल', endless: 'अंतहीन', shop: 'दुकान', daily: 'रोज़ का तोहफ़ा',
+    level: 'लेवल {0}', wave: 'लहर {0}/{1}', bossWave: 'बॉस', best: 'अंतहीन रिकॉर्ड: {0}', turnN: 'बारी {0}',
+    settings: 'सेटिंग्स', sound: 'आवाज़', music: 'संगीत', vibration: 'कंपन', language: 'भाषा', langName: 'हिन्दी', privacy: 'गोपनीयता विकल्प', howto: 'कैसे खेलें',
+    paused: 'रुका हुआ', resume: 'जारी रखें', restart: 'फिर से', menu: 'मेनू', next: 'अगला', retry: 'फिर कोशिश करें', ok: 'समझ गया!',
+    win: ['दीवार टिकी रही!', 'जीत!', 'शानदार बचाव!', 'कोई नहीं निकलेगा!'], winEndless: 'खेल खत्म', lose: 'दीवार गिर गई!',
+    loseP: 'दुश्मन अंदर घुस आए। छोटा वीडियो देखो, 2 दिल वापस पाओ और पास के दुश्मनों को उड़ा दो।',
+    reviveBtn: 'जारी रखें +2 ♥', giveUp: 'हार मानें', doubleBtn: '×2 लें', claimed: 'मिल गया!',
+    noVideo: 'अभी कोई वीडियो नहीं है।<br>थोड़ी देर बाद कोशिश करें।', noCoins: 'सिक्के कम हैं',
+    stuck: 'कोई ब्लॉक फिट नहीं होता!<br>एक बारी निकल गई…', waveIn: 'लहर {0}', bossIn: 'बॉस आ रहा है!', lastWave: 'आखिरी लहर',
+    fire: 'फ़ायर!', dbl: 'डबल फ़ायर!', tri: 'ट्रिपल फ़ायर!', breach: 'सेंध!',
+    tut1: 'एक ब्लॉक को दीवार वाले हिस्से में खींचें', tut2: 'पूरी लाइन भरो: वह हर कॉलम में फ़ायर करती है!', tut3: 'हर ब्लॉक रखने पर दुश्मन 1 कदम बढ़ते हैं',
+    tut4: 'अधूरी लाइनें भी दीवार का काम करती हैं', tutRed: 'लाल निशान: अगली बारी वहाँ से दुश्मन आएँगे',
+    howtoP: '<b>1.</b> नीचे से ब्लॉक दीवार वाले हिस्से में खींचें।<br><b>2.</b> भरी लाइन हर कॉलम में लेज़र दागती है और खत्म हो जाती है।<br><b>3.</b> अधूरी लाइनें दुश्मनों को रोकती हैं और वार सहती हैं।<br><b>4.</b> हर ब्लॉक रखने पर दुश्मन एक कदम बढ़ते हैं।<br><b>5.</b> उन्हें अपने किले तक मत पहुँचने दो!',
+    lockedLv: 'पहले लेवल {0} पार करें!',
+    b_cannon: 'तोप', b_cannonD: 'हर दुश्मन को 2 नुकसान', b_repair: 'मरम्मत', b_repairD: 'सारे ब्लॉक ठीक करता है और लकड़ी को पत्थर बनाता है', b_freeze: 'जमाओ', b_freezeD: 'दुश्मन 2 बारी के लिए जम जाते हैं',
+    watchFree: 'वीडियो से मुफ़्त', buy3: '3 खरीदें · {0}', boostUsed: 'हर बारी एक बूस्टर',
+    shopBoost: 'बूस्टर', shopUpg: 'अपग्रेड', shopCoins: 'सिक्के', forge: 'भट्ठी', forgeD: 'ज़्यादा पत्थर और लोहे के ब्लॉक', maxed: 'अधिकतम', freeCoins: 'मुफ़्त सिक्के', freeCoinsD: 'वीडियो देखो, +60 सिक्के', watch: 'देखें',
+    dailyT: 'रोज़ का तोहफ़ा', dailyP: 'हर दिन आओ, तोहफ़े बड़े होते जाएँगे!', claim: 'लें', claimX2: '×2 लें', dayN: 'दिन {0}', comeBack: 'कल फिर आना!',
+    endlessScore: 'स्कोर: {0}', newBest: 'नया रिकॉर्ड!', kills: 'दुश्मन: {0}', turns: 'बारियाँ: {0}',
+    worlds: ['हरा मैदान', 'पतझड़ का जंगल', 'धूप वाले टीले', 'बर्फ़ीली चोटियाँ', 'धुंधला दलदल', 'क्रिस्टल गुफ़ाएँ', 'लावा मैदान', 'भुतहा बंजर', 'आसमानी खंडहर', 'छाया का किला'],
+    i_slime: ['स्लाइम', 'धीमा और गुलगुला। हर बारी एक कदम।'], i_imp: ['इम्प', 'तेज़! हर बारी 2 खाने चलता है।'],
+    i_golem: ['पत्थर गोलेम', 'मज़बूत (4 HP) और ज़ोर से मारता है, पर हर दूसरी बारी चलता है।'], i_bat: ['चमगादड़', 'दीवार के ऊपर से उड़ता है! सिर्फ़ फ़ायर करती लाइन रोकती है।'],
+    i_bomb: ['बॉम्बर', 'टकराते ही फटता है और आसपास के ब्लॉक तोड़ देता है।'], i_knight: ['योद्धा', 'कवच वाला: 3 HP। पत्थर और लोहे की लाइनें लगाओ!'],
+    i_blob: ['बड़ा स्लाइम', 'खत्म होने पर दो स्लाइम में बँट जाता है।'], i_king: ['बॉस राजा', 'बहुत ज़्यादा HP। किले तक पहुँचा तो खेल खत्म!'],
+    i_stone: ['पत्थर के ब्लॉक', 'मज़बूत दीवार (4 HP) और तेज़ लेज़र (2 नुकसान)।'], i_iron: ['लोहे के ब्लॉक', 'सबसे मज़बूत दीवार (7 HP) और सबसे तेज़ लेज़र (3 नुकसान)।'],
+    hp: 'HP', dmg: 'लेज़र',
+  },
+  ar: {
+    tagline: 'ابنِ الجدار. املأ الصف. أطلق!', play: 'العب', levels: 'المراحل', endless: 'بلا نهاية', shop: 'المتجر', daily: 'هدية اليوم',
+    level: 'المرحلة {0}', wave: 'الموجة {0}/{1}', bossWave: 'الزعيم', best: 'أفضل نتيجة: {0}', turnN: 'الدور {0}',
+    settings: 'الإعدادات', sound: 'الصوت', music: 'الموسيقى', vibration: 'الاهتزاز', language: 'اللغة', langName: 'العربية', privacy: 'خيارات الخصوصية', howto: 'طريقة اللعب',
+    paused: 'إيقاف مؤقت', resume: 'متابعة', restart: 'إعادة', menu: 'القائمة', next: 'التالي', retry: 'حاول مجددًا', ok: 'فهمت!',
+    win: ['الجدار صامد!', 'فوز!', 'دفاع مثالي!', 'لن يمر أحد!'], winEndless: 'انتهت الجولة', lose: 'سقط الجدار!',
+    loseP: 'اخترق الأعداء الدفاع. شاهد فيديو قصيرًا لتستعيد قلبين وتفجّر أقرب الأعداء.',
+    reviveBtn: 'متابعة +2 ♥', giveUp: 'استسلام', doubleBtn: 'خذ ×2', claimed: 'تم!',
+    noVideo: 'لا يوجد فيديو الآن.<br>حاول بعد قليل.', noCoins: 'لا تكفي العملات',
+    stuck: 'لا مكان لأي قطعة!<br>يمر دور…', waveIn: 'الموجة {0}', bossIn: 'الزعيم قادم!', lastWave: 'الموجة الأخيرة',
+    fire: 'أطلق!', dbl: 'إطلاق مزدوج!', tri: 'إطلاق ثلاثي!', breach: 'اختراق!',
+    tut1: 'اسحب قطعة إلى منطقة الجدار', tut2: 'املأ صفًا كاملًا: يطلق نحو كل عمود!', tut3: 'كل قطعة تضعها = يتقدم الأعداء خطوة',
+    tut4: 'الصفوف غير المكتملة تعمل كجدار أيضًا', tutRed: 'العلامات الحمراء: سيظهر الأعداء هناك في الدور التالي',
+    howtoP: '<b>1.</b> اسحب القطع من الأسفل إلى منطقة الجدار.<br><b>2.</b> الصف المكتمل يطلق ليزرًا نحو كل عمود ثم يختفي.<br><b>3.</b> الصفوف غير المكتملة توقف الأعداء وتمتص الضربات.<br><b>4.</b> مع كل قطعة يتقدم الأعداء خطوة.<br><b>5.</b> لا تدعهم يصلون إلى قلعتك!',
+    lockedLv: 'اجتز المرحلة {0} أولًا!',
+    b_cannon: 'مدفع', b_cannonD: 'يصيب كل الأعداء بضرر 2', b_repair: 'إصلاح', b_repairD: 'يصلح كل القطع ويحوّل الخشب إلى حجر', b_freeze: 'تجميد', b_freezeD: 'يتجمد الأعداء لدورين',
+    watchFree: 'مجانًا بفيديو', buy3: 'اشترِ 3 · {0}', boostUsed: 'معزز واحد في كل دور',
+    shopBoost: 'المعززات', shopUpg: 'التطويرات', shopCoins: 'العملات', forge: 'الحدادة', forgeD: 'قطع حجر وحديد أكثر', maxed: 'الأقصى', freeCoins: 'عملات مجانية', freeCoinsD: 'شاهد فيديو واحصل على 60+ عملة', watch: 'شاهد',
+    dailyT: 'هدية اليوم', dailyP: 'عُد كل يوم لهدايا أكبر!', claim: 'خذ', claimX2: 'خذ ×2', dayN: 'اليوم {0}', comeBack: 'عُد غدًا!',
+    endlessScore: 'النقاط: {0}', newBest: 'رقم قياسي جديد!', kills: 'الأعداء: {0}', turns: 'الأدوار: {0}',
+    worlds: ['المرج الأخضر', 'غابة الخريف', 'الكثبان المشمسة', 'القمم المتجمدة', 'المستنقع الضبابي', 'كهوف الكريستال', 'حقول الحمم', 'البرية المسكونة', 'أطلال السماء', 'قلعة الظلال'],
+    i_slime: ['هلام', 'بطيء وطري. خطوة كل دور.'], i_imp: ['عفريت', 'سريع! يتقدم خانتين كل دور.'],
+    i_golem: ['غولم صخري', 'قوي (4 نقاط حياة) ويضرب بشدة، لكنه يتحرك كل دورين.'], i_bat: ['خفاش', 'يطير فوق الجدار! لا يوقفه إلا صف يطلق.'],
+    i_bomb: ['مفجّر', 'ينفجر عند الاصطدام ويحطم القطع حوله.'], i_knight: ['فارس', 'مدرّع: 3 نقاط حياة. استخدم صفوف الحجر والحديد!'],
+    i_blob: ['هلام عملاق', 'ينقسم إلى هلامين عند تدميره.'], i_king: ['الملك الزعيم', 'حياة هائلة. إن وصل إلى قلعتك انتهت اللعبة!'],
+    i_stone: ['قطع حجرية', 'جدران أقوى (4 نقاط) وليزر أقوى (ضرر 2).'], i_iron: ['قطع حديدية', 'أقوى الجدران (7 نقاط) وأقوى ليزر (ضرر 3).'],
+    hp: 'حياة', dmg: 'ليزر',
+  },
+});
+const AUTO_LANG = { en: 'Phone language', tr: 'Telefon dili', es: 'Idioma del teléfono', pt: 'Idioma do telefone', fr: 'Langue du téléphone', de: 'Telefonsprache', it: 'Lingua del telefono', ru: 'Язык телефона', pl: 'Język telefonu', id: 'Bahasa ponsel', ja: '端末の言語', ko: '휴대폰 언어', zh: '手机语言', hi: 'फ़ोन की भाषा', ar: 'لغة الهاتف' };
+const LANGS = ['en', 'tr', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'pl', 'id', 'ja', 'ko', 'zh', 'hi', 'ar'];
+/** Phone language, or the one picked in settings. */
+function detectLang() {
+  if (save.lang && STR[save.lang]) return save.lang;
+  const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+  for (const l of list) { const k = String(l).toLowerCase().split(/[-_]/)[0]; if (STR[k]) return k; }
+  return 'en';
+}
+LANG = detectLang();
 
 /* ===== static data: board, materials, enemies, worlds, level generator (no DOM here: also runs in node) ===== */
 const COLS = 8, FIELD = 7, WALL = 6, ROWS = FIELD + WALL;
@@ -1684,7 +2066,18 @@ const UI = {
   bindToggles(card, rerender) {
     card.querySelectorAll('.tg[data-k]').forEach(el => el.onclick = () => { const k = el.dataset.k; save[k] = !save[k]; el.classList.toggle('on', save[k]); persist(); Snd.click(); });
     const lb = card.querySelector('#langBtn');
-    if (lb) lb.onclick = () => { LANG = LANG === 'tr' ? 'en' : 'tr'; save.lang = LANG; persist(); applyLang(); Snd.click(); rerender(); };
+    if (lb) lb.onclick = () => { Snd.click(); this.langPicker(rerender); };
+  },
+  langPicker(after) {
+    const opt = (k, label, on) => `<button class="tg ${on ? 'on' : ''}" data-l="${k}">${label}</button>`;
+    let h = `<h2>${T('language')}</h2><div class="toggles langs">` + opt('', AUTO_LANG[LANG] || AUTO_LANG.en, !save.lang);
+    for (const k of LANGS) h += opt(k, STR[k].langName, save.lang === k);
+    h += '</div>';
+    const card = this.modal(h, [], { close: true, onClose: after });
+    card.querySelectorAll('[data-l]').forEach(el => el.onclick = () => {
+      save.lang = el.dataset.l; persist(); LANG = detectLang(); applyLang(); Snd.click();
+      this.closeModal(true); after();
+    });
   },
   settings() {
     const btns = [{ label: T('howto'), cls: 'small', keep: true, fn: () => this.howto(() => this.settings()) }];
@@ -1836,6 +2229,39 @@ function drawLogo(dt) {
   });
 }
 
+/* ===== debug-only store-screenshot scenes: #demoLEVEL.STEPS[.fire][.tr] (debug builds pass it with --es hash) ===== */
+const Demo = {
+  step(allowFire) {
+    const s = G.sim;
+    const danger = s.enemies.some(e => e.r >= FIELD - 1 && !e.fly); let best = null, bv = -1e9;
+    for (let i = 0; i < 3; i++) {
+      const p = s.tray[i]; if (!p) continue;
+      for (let r = FIELD; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        if (!s.fits(p.s, r, c)) continue;
+        const cells = p.s.cells.map(([a, b]) => [r + a, c + b]);
+        const rows = previewRows(cells).length;
+        let v = rows * (allowFire || danger ? 100 : -300) + r * 3 + Math.random() * 4;
+        for (const [rr2] of cells) { let f = 0; for (let cc = 0; cc < COLS; cc++) if (s.blk(rr2, cc)) f++; v += f * f; }
+        if (v > bv) { bv = v; best = [i, r, c]; }
+      }
+    }
+    if (best) tryPlace(...best);
+    return best;
+  },
+  pump(n) { for (let i = 0; i < n; i++) update(0.05); },
+  run(h) {
+    const parts = h.replace('#demo', '').split('.');
+    const n = +parts[0], steps = +parts[1] || 0, fire = parts.includes('fire');
+    if (parts.includes('tr')) { LANG = 'tr'; applyLang(); }
+    save.seen = { howto: 1 }; for (const k in INTRO) save.seen[k] = 1;
+    startLevel(n || 1, n ? 'level' : 'endless');
+    G.banner = null; G.tut = 0;
+    for (let k = 0; k < steps && !G.sim.over; k++) { Demo.step(false); Demo.pump(14); }
+    if (fire) for (let k = 0; k < 30 && !G.sim.over; k++) { const f = G.sim.fires; Demo.step(true); if (G.sim.fires > f) { Demo.pump(3); break; } Demo.pump(14); }
+    G.banner = null; G.busy = false; G.hold = true;
+  },
+};
+
 /* ===== input, main loop, boot ===== */
 function evPos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 let ptr = null;
@@ -1923,7 +2349,7 @@ function frame(now) {
   if (window.innerWidth !== lastW || window.innerHeight !== lastH) { lastW = window.innerWidth; lastH = window.innerHeight; layout(); }
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   if (UI.cur === 'game' && G.sim) {
-    update(dt);
+    if (!G.hold) update(dt);
     if (G.drag && G.drag.scale < 1) G.drag.scale = Math.min(1, G.drag.scale + dt * 7);
     drawScene(dt);
   } else if (UI.cur === 'menu') drawLogo(dt);
@@ -1938,11 +2364,14 @@ UI.menu();
 requestAnimationFrame(frame);
 // debug / store-screenshot helper: #lvN opens level N directly
 setTimeout(() => {
-  const h = location.hash; if (!h) return;
+  let h = location.hash; if (!h) return;
+  if (/\.tr$/.test(h)) { LANG = 'tr'; applyLang(); h = h.replace(/\.tr$/, ''); }
   const m = /^#lv(\d+)/.exec(h);
   if (m) { save.seen = Object.assign({}, save.seen, { howto: 1 }); for (const k in INTRO) save.seen[k] = 1; startLevel(clamp(+m[1], 1, MAX_LEVEL)); }
   else if (h === '#endless') startLevel(0, 'endless');
   else if (h === '#shop') UI.shop();
+  else if (/^#demo/.test(h)) Demo.run(location.hash);
+  else if (h === '#menu') UI.menu();
   else if (h === '#levels') { save.level = Math.max(save.level, 37); for (let i = 1; i < 37; i++) save.stars[i] = save.stars[i] || (i % 5 === 3 ? 2 : 3); UI.levels(); }
 }, 400);
 </script>

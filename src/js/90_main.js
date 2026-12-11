@@ -85,7 +85,7 @@ function frame(now) {
   if (window.innerWidth !== lastW || window.innerHeight !== lastH) { lastW = window.innerWidth; lastH = window.innerHeight; layout(); }
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   if (UI.cur === 'game' && G.sim) {
-    update(dt);
+    if (!G.hold) update(dt);
     if (G.drag && G.drag.scale < 1) G.drag.scale = Math.min(1, G.drag.scale + dt * 7);
     drawScene(dt);
   } else if (UI.cur === 'menu') drawLogo(dt);
@@ -100,10 +100,13 @@ UI.menu();
 requestAnimationFrame(frame);
 // debug / store-screenshot helper: #lvN opens level N directly
 setTimeout(() => {
-  const h = location.hash; if (!h) return;
+  let h = location.hash; if (!h) return;
+  if (/\.tr$/.test(h)) { LANG = 'tr'; applyLang(); h = h.replace(/\.tr$/, ''); }
   const m = /^#lv(\d+)/.exec(h);
   if (m) { save.seen = Object.assign({}, save.seen, { howto: 1 }); for (const k in INTRO) save.seen[k] = 1; startLevel(clamp(+m[1], 1, MAX_LEVEL)); }
   else if (h === '#endless') startLevel(0, 'endless');
   else if (h === '#shop') UI.shop();
+  else if (/^#demo/.test(h)) Demo.run(location.hash);
+  else if (h === '#menu') UI.menu();
   else if (h === '#levels') { save.level = Math.max(save.level, 37); for (let i = 1; i < 37; i++) save.stars[i] = save.stars[i] || (i % 5 === 3 ? 2 : 3); UI.levels(); }
 }, 400);
