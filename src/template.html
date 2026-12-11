@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b2238">
+<title>Rowfire: Block Defense</title>
+<style>/*@@CSS@@*/</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <div id="hud" class="hidden">
+    <button id="btnPause" class="ib" aria-label="Pause"><i class="ico-pause"></i></button>
+    <div id="hudMid">
+      <div id="lvlName">Level 1</div>
+      <div id="waveBar"><i></i><span id="waveTxt"></span></div>
+    </div>
+    <div id="killBox" class="pill"><span class="svgi" data-i="skull"></span><b id="leftCnt">0</b></div>
+  </div>
+
+  <div id="boosters" class="hidden">
+    <button class="boost" data-b="cannon"><span class="svgi" data-i="cannon"></span><b class="cnt">2</b></button>
+    <button class="boost" data-b="repair"><span class="svgi" data-i="hammer"></span><b class="cnt">2</b></button>
+    <button class="boost" data-b="freeze"><span class="svgi" data-i="snow"></span><b class="cnt">2</b></button>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="topbar">
+      <div class="pill coins"><span class="svgi" data-i="coin"></span><b class="coinv">0</b></div>
+      <button class="ib" id="btnSettings" aria-label="Settings"><span class="svgi" data-i="gear"></span></button>
+    </div>
+    <div id="logo">
+      <div class="logo-art"><canvas id="logoCv" width="300" height="190"></canvas></div>
+      <h1><span>R</span><span>O</span><span>W</span><span>F</span><span>I</span><span>R</span><span>E</span></h1>
+      <p data-t="tagline">Build the wall. Fill the row. FIRE!</p>
+    </div>
+    <div class="menu-btns">
+      <button class="btn big play" id="btnPlay"><span data-t="play">PLAY</span><small id="playLvl">Level 1</small></button>
+      <div class="row">
+        <button class="btn" id="btnLevels"><span class="svgi" data-i="map"></span><span data-t="levels">Levels</span></button>
+        <button class="btn" id="btnEndless"><span class="svgi" data-i="infinity"></span><span data-t="endless">Endless</span></button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnShop"><span class="svgi" data-i="bag"></span><span data-t="shop">Shop</span></button>
+        <button class="btn" id="btnDaily"><span class="svgi" data-i="gift"></span><span data-t="daily">Daily Gift</span><i class="dot hidden" id="dailyDot"></i></button>
+      </div>
+      <div id="bestLine"></div>
+    </div>
+  </div>
+
+  <div id="levels" class="screen hidden">
+    <div class="topbar">
+      <button class="ib back" aria-label="Back"><span class="svgi" data-i="back"></span></button>
+      <h2 data-t="levels">Levels</h2>
+      <div class="pill stars"><span class="svgi" data-i="star"></span><b id="starTotal">0</b></div>
+    </div>
+    <div class="scroll" id="levelList"></div>
+  </div>
+
+  <div id="shop" class="screen hidden">
+    <div class="topbar">
+      <button class="ib back" aria-label="Back"><span class="svgi" data-i="back"></span></button>
+      <h2 data-t="shop">Shop</h2>
+      <div class="pill coins"><span class="svgi" data-i="coin"></span><b class="coinv">0</b></div>
+    </div>
+    <div class="scroll" id="shopList"></div>
+  </div>
+
+  <div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
+
+  <div id="adsim" class="hidden">
+    <div class="adbox">
+      <div class="adtag">AD</div>
+      <div class="k">Rewarded video</div>
+      <div class="adlogo">ROWFIRE</div>
+      <div>Ad playing…</div>
+      <div class="adbar"><i></i></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script>/*@@JS@@*/</script>
+</body>
+</html>

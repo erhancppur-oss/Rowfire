@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#1B2238</color>
+    <style name="Theme.Rowfire" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#FF7A2F</item>
+        <item name="colorPrimaryDark">#1B2238</item>
+        <item name="colorAccent">#FFD34D</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#1B2238</item>
+        <item name="android:navigationBarColor">#1B2238</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
